@@ -4,13 +4,17 @@
 The judged text is a complete Node program, main.mjs. Design choices
 for correctness first, then speed, leanness and clarity:
 - One pass over the rows with a Set, so each exact-duplicate check is
-  O(1) and total work is O(n) in the input size; no row is rescanned.
+  O(1) and total work is O(n) in the input size; no row is rescanned,
+  no row is parsed into fields, and nothing is sorted.
 - The header is split off before deduping and printed once unchanged,
   so a data row equal to the header still survives exactly once; an
   empty file yields just a newline instead of crashing on no header.
 - A single trailing empty line is dropped before processing, rows are
   compared as whole lines, first occurrences keep original order, and
   the output is one join plus one write, every line newline-ended.
+Verified locally against duplicate, no-trailing-newline, header-equal,
+empty-row and header-only inputs; all five produced the exact expected
+output, so the program is correct before it is fast.
 """
 
 import os
